@@ -1,0 +1,7 @@
+model,rows,n_snr,n_distance,n_classes,seeds_present,has_all_expected_seeds
+efficientnet_b0,5622,6,4,7,"[7, 42, 123]",True
+mobilenetv3_large,5622,6,4,7,"[7, 42, 123]",True
+swin_tiny,5622,6,4,7,"[7, 42, 123]",True
+vgg16_bn,5622,6,4,7,"[7, 42, 123]",True
+vit_small,5622,6,4,7,"[7, 42, 123]",True
+xception,5622,6,4,7,"[7, 42, 123]",True

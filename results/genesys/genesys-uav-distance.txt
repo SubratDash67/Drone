@@ -1,0 +1,496 @@
+VGG16_BN
+Overall Test  |  Acc=43.93%  F1=43.63%  FPR=9.32%  FNR=53.92%
+========================================================================
+ANALYSIS 2 — DISTANCE-WISE METRICS PER SNR  |  VGG16_BN
+========================================================================
+
+  SNR: clean
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 57.43%  F1= 37.32%  FPR= 7.44%  FNR=21.10%
+  9ft            39  Acc= 38.46%  F1= 25.90%  FPR=15.95%  FNR=17.23%
+  12ft          126  Acc= 64.29%  F1= 53.40%  FPR= 5.72%  FNR=32.71%
+  15ft           39  Acc= 71.79%  F1= 46.29%  FPR= 4.04%  FNR= 8.27%
+
+  SNR: 20 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 46.53%  F1= 32.74%  FPR= 9.06%  FNR=27.95%
+  9ft            39  Acc= 46.15%  F1= 24.03%  FPR=13.48%  FNR=15.08%
+  12ft          126  Acc= 64.29%  F1= 52.25%  FPR= 5.94%  FNR=32.74%
+  15ft           39  Acc= 87.18%  F1= 37.24%  FPR= 2.19%  FNR=17.29%
+
+  SNR: 15 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 46.53%  F1= 34.49%  FPR= 8.69%  FNR=27.65%
+  9ft            39  Acc= 33.33%  F1= 10.51%  FPR=14.89%  FNR=18.71%
+  12ft          126  Acc= 53.97%  F1= 41.69%  FPR= 7.71%  FNR=42.33%
+  15ft           39  Acc= 71.79%  F1= 41.13%  FPR= 4.75%  FNR=21.80%
+
+  SNR: 10 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 34.65%  F1= 25.29%  FPR=10.80%  FNR=34.09%
+  9ft            39  Acc= 25.64%  F1=  9.41%  FPR=12.82%  FNR=20.86%
+  12ft          126  Acc= 50.00%  F1= 38.92%  FPR= 8.34%  FNR=45.79%
+  15ft           39  Acc= 43.59%  F1= 19.17%  FPR= 8.78%  FNR=30.08%
+
+  SNR: 5 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 25.74%  F1= 18.32%  FPR=12.41%  FNR=40.07%
+  9ft            39  Acc=  7.69%  F1=  3.80%  FPR=17.21%  FNR=26.30%
+  12ft          126  Acc= 39.68%  F1= 31.68%  FPR=10.15%  FNR=53.72%
+  15ft           39  Acc= 53.85%  F1= 23.01%  FPR= 7.00%  FNR=27.07%
+
+  SNR: 0 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 16.83%  F1= 10.28%  FPR=13.79%  FNR=47.58%
+  9ft            39  Acc= 12.82%  F1=  5.10%  FPR=14.02%  FNR=24.60%
+  12ft          126  Acc= 27.78%  F1= 24.96%  FPR=12.18%  FNR=61.00%
+  15ft           39  Acc= 10.26%  F1=  7.00%  FPR=15.31%  FNR=26.32%
+Saved vgg16_bn_distance_metrics.png
+
+========================================================================
+ANALYSIS 3 — UAV CONFUSION MATRIX PER SNR  |  VGG16_BN
+========================================================================
+
+  SNR: clean  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      45        1        4        0        2        3        2
+  uav2       0       30        0        0        2        6        0
+  uav3       2       12       19        9       19        0        0
+  uav4       0        4        4       16        9        8        1
+  uav5       2        3       12        0       20        0        0
+  uav6       0        3        0       15        0       22        0
+  uav7       0        0        0        0        0        0       30
+         uav1 recall = 78.9%
+         uav2 recall = 78.9%
+         uav3 recall = 31.1%
+         uav4 recall = 38.1%
+         uav5 recall = 54.1%
+         uav6 recall = 55.0%
+         uav7 recall = 100.0%
+
+  SNR: 20 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      46        1        3        0        3        2        2
+  uav2       0       34        0        0        2        2        0
+  uav3       3       16       18        8       15        1        0
+  uav4       1       17        3       13        4        3        1
+  uav5       3        2       13        0       19        0        0
+  uav6       4        9        0        6        0       21        0
+  uav7       0        1        0        0        0        0       29
+         uav1 recall = 80.7%
+         uav2 recall = 89.5%
+         uav3 recall = 29.5%
+         uav4 recall = 31.0%
+         uav5 recall = 51.4%
+         uav6 recall = 52.5%
+         uav7 recall = 96.7%
+
+  SNR: 15 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      37        2        4        0        6        1        7
+  uav2       1       29        0        0        6        0        2
+  uav3       3       12       17        9       14        1        5
+  uav4       1       20        3       12        2        0        4
+  uav5       3        1       13        1       15        4        0
+  uav6       2        8        2        8        3       17        0
+  uav7       0        1        0        0        0        0       29
+         uav1 recall = 64.9%
+         uav2 recall = 76.3%
+         uav3 recall = 27.9%
+         uav4 recall = 28.6%
+         uav5 recall = 40.5%
+         uav6 recall = 42.5%
+         uav7 recall = 96.7%
+
+  SNR: 10 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      29        1        9        1        8        3        6
+  uav2       1       20        0        1       12        2        2
+  uav3       9       12       10       10       10        7        3
+  uav4       4       19        1        6        1        7        4
+  uav5       2        2        6        2       14       11        0
+  uav6       0       10        4        7        1       18        0
+  uav7       0        1        0        0        0        1       28
+         uav1 recall = 50.9%
+         uav2 recall = 52.6%
+         uav3 recall = 16.4%
+         uav4 recall = 14.3%
+         uav5 recall = 37.8%
+         uav6 recall = 45.0%
+         uav7 recall = 93.3%
+
+  SNR: 5 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      29        1        9        1        4        1       12
+  uav2       1       19        3        1        4        6        4
+  uav3      13       11       12        5        7        8        5
+  uav4       6        9        4        5        7        5        6
+  uav5       3        5        8        1        4       12        4
+  uav6       6        6        2        8        4       11        3
+  uav7       3        1        1        1        2        2       20
+         uav1 recall = 50.9%
+         uav2 recall = 50.0%
+         uav3 recall = 19.7%
+         uav4 recall = 11.9%
+         uav5 recall = 10.8%
+         uav6 recall = 27.5%
+         uav7 recall = 66.7%
+
+  SNR: 0 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1       8       10        8        3        7        4       17
+  uav2       5        4        0        2       13        9        5
+  uav3       8        8       12        7        9       11        6
+  uav4       3        8        5        7        7        9        3
+  uav5       6        1        4        8       13        2        3
+  uav6       7        4        4        4        6       12        3
+  uav7       8        4        0        3        7        3        5
+         uav1 recall = 14.0%
+         uav2 recall = 10.5%
+         uav3 recall = 19.7%
+         uav4 recall = 16.7%
+         uav5 recall = 35.1%
+         uav6 recall = 30.0%
+         uav7 recall = 16.7%
+Saved vgg16_bn_cm_per_snr.png
+
+
+
+
+MOBILENETV3_LARGE_100
+
+Overall Test  |  Acc=36.56%  F1=35.84%  FPR=10.59%  FNR=62.17%
+
+
+
+========================================================================
+ANALYSIS 2 — DISTANCE-WISE METRICS PER SNR  |  MOBILENETV3_LARGE_100
+========================================================================
+
+  SNR: clean
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 33.66%  F1= 26.06%  FPR=11.01%  FNR=33.15%
+  9ft            39  Acc= 20.51%  F1=  8.78%  FPR=14.50%  FNR=22.45%
+  12ft          126  Acc= 61.90%  F1= 45.30%  FPR= 6.32%  FNR=35.30%
+  15ft           39  Acc= 61.54%  F1= 25.05%  FPR= 5.84%  FNR=24.81%
+
+  SNR: 20 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 34.65%  F1= 26.85%  FPR=11.00%  FNR=32.44%
+  9ft            39  Acc= 25.64%  F1= 11.19%  FPR=11.88%  FNR=20.75%
+  12ft          126  Acc= 61.11%  F1= 45.66%  FPR= 6.47%  FNR=36.13%
+  15ft           39  Acc= 58.97%  F1= 24.23%  FPR= 6.23%  FNR=25.56%
+
+  SNR: 15 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 32.67%  F1= 25.15%  FPR=11.22%  FNR=35.14%
+  9ft            39  Acc= 28.21%  F1= 10.78%  FPR=11.51%  FNR=20.07%
+  12ft          126  Acc= 59.52%  F1= 44.94%  FPR= 6.68%  FNR=37.33%
+  15ft           39  Acc= 51.28%  F1= 18.98%  FPR= 6.99%  FNR=27.82%
+
+  SNR: 10 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 21.78%  F1= 17.42%  FPR=13.01%  FNR=41.84%
+  9ft            39  Acc= 17.95%  F1=  7.41%  FPR=13.61%  FNR=23.24%
+  12ft          126  Acc= 53.97%  F1= 43.02%  FPR= 7.74%  FNR=41.12%
+  15ft           39  Acc= 25.64%  F1= 10.56%  FPR=12.06%  FNR=35.34%
+
+  SNR: 5 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 13.86%  F1= 10.51%  FPR=14.71%  FNR=48.45%
+  9ft            39  Acc= 12.82%  F1=  5.78%  FPR=14.25%  FNR=24.94%
+  12ft          126  Acc= 38.10%  F1= 31.99%  FPR=10.21%  FNR=53.34%
+  15ft           39  Acc= 23.08%  F1=  9.86%  FPR=12.79%  FNR=36.09%
+
+  SNR: 0 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 12.87%  F1=  8.91%  FPR=15.66%  FNR=49.99%
+  9ft            39  Acc= 10.26%  F1=  5.01%  FPR=13.99%  FNR=25.62%
+  12ft          126  Acc= 25.40%  F1= 20.47%  FPR=12.43%  FNR=63.78%
+  15ft           39  Acc= 23.08%  F1= 10.46%  FPR=11.76%  FNR=36.09%
+Saved mobilenetv3_large_100_distance_metrics.png
+
+========================================================================
+ANALYSIS 3 — UAV CONFUSION MATRIX PER SNR  |  MOBILENETV3_LARGE_100
+========================================================================
+
+  SNR: clean  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      29        2       15        1        7        2        1
+  uav2       1       34        0        0        2        1        0
+  uav3       8        3       21       12       17        0        0
+  uav4       0       25        8        2        3        1        3
+  uav5      17        4        0        1        9        6        0
+  uav6       0       16        0        4        0       20        0
+  uav7       0        0        1        0        0        0       29
+         uav1 recall = 50.9%
+         uav2 recall = 89.5%
+         uav3 recall = 34.4%
+         uav4 recall = 4.8%
+         uav5 recall = 24.3%
+         uav6 recall = 50.0%
+         uav7 recall = 96.7%
+
+  SNR: 20 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      27        0       14        2        9        2        3
+  uav2       1       33        0        0        3        1        0
+  uav3       4        3       25       18        8        3        0
+  uav4       1       21        9        2        4        3        2
+  uav5       7        2        1        2       11       13        1
+  uav6       0       15        0        5        0       18        2
+  uav7       0        0        1        0        0        0       29
+         uav1 recall = 47.4%
+         uav2 recall = 86.8%
+         uav3 recall = 41.0%
+         uav4 recall = 4.8%
+         uav5 recall = 29.7%
+         uav6 recall = 45.0%
+         uav7 recall = 96.7%
+
+  SNR: 15 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      20        1       13        4        8        3        8
+  uav2       0       30        0        2        3        0        3
+  uav3       6        4       25       11        9        3        3
+  uav4       2       13        9        5        4        1        8
+  uav5       9        4        3        2       14        5        0
+  uav6       1       15        1        5        1       17        0
+  uav7       0        0        1        1        0        0       28
+         uav1 recall = 35.1%
+         uav2 recall = 78.9%
+         uav3 recall = 41.0%
+         uav4 recall = 11.9%
+         uav5 recall = 37.8%
+         uav6 recall = 42.5%
+         uav7 recall = 93.3%
+
+  SNR: 10 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      21        2       13        1        5        3       12
+  uav2       7       12        1        2       10        3        3
+  uav3       6        6       23       11        8        4        3
+  uav4       6       11        8        2        6        1        8
+  uav5       7        4        1        1       15        7        2
+  uav6       4        8        3        5        3       12        5
+  uav7       0        2        1        2        3        0       22
+         uav1 recall = 36.8%
+         uav2 recall = 31.6%
+         uav3 recall = 37.7%
+         uav4 recall = 4.8%
+         uav5 recall = 40.5%
+         uav6 recall = 30.0%
+         uav7 recall = 73.3%
+
+  SNR: 5 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      15        5       14       10        1        0       12
+  uav2       5       11        0        9        6        3        4
+  uav3       9        2       25       14        3        4        4
+  uav4       5       11        8        4        0        2       12
+  uav5      10        1        2        9        4        8        3
+  uav6       6        4        1        6        6        6       11
+  uav7       0        4        4        5        2        4       11
+         uav1 recall = 26.3%
+         uav2 recall = 28.9%
+         uav3 recall = 41.0%
+         uav4 recall = 9.5%
+         uav5 recall = 10.8%
+         uav6 recall = 15.0%
+         uav7 recall = 36.7%
+
+  SNR: 0 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      10        3       15       12        3        2       12
+  uav2       6        7        0       10        3        3        9
+  uav3       9        3       22       18        3        5        1
+  uav4       7        8       10        6        2        3        6
+  uav5       6        3        2        6        2        5       13
+  uav6       7        5        2       11        3        6        6
+  uav7       7        2        2        5        2        7        5
+         uav1 recall = 17.5%
+         uav2 recall = 18.4%
+         uav3 recall = 36.1%
+         uav4 recall = 14.3%
+         uav5 recall = 5.4%
+         uav6 recall = 15.0%
+         uav7 recall = 16.7%
+Saved mobilenetv3_large_100_cm_per_snr.png
+
+
+
+EFFICIENT NET 
+
+
+========================================================================
+ANALYSIS 2 — DISTANCE-WISE METRICS PER SNR  |  EFFICIENTNET_B0
+========================================================================
+
+  SNR: clean
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 34.65%  F1= 25.51%  FPR=11.18%  FNR=31.73%
+  9ft            39  Acc= 33.33%  F1= 17.27%  FPR=12.66%  FNR=18.37%
+  12ft          126  Acc= 54.76%  F1= 36.40%  FPR= 7.71%  FNR=42.07%
+  15ft           39  Acc= 53.85%  F1= 19.10%  FPR= 8.00%  FNR=27.07%
+
+  SNR: 20 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 31.68%  F1= 22.44%  FPR=11.67%  FNR=34.73%
+  9ft            39  Acc= 23.08%  F1=  7.83%  FPR=13.81%  FNR=21.54%
+  12ft          126  Acc= 53.97%  F1= 36.18%  FPR= 7.86%  FNR=42.60%
+  15ft           39  Acc= 38.46%  F1= 15.10%  FPR=10.21%  FNR=31.58%
+
+  SNR: 15 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 29.70%  F1= 22.08%  FPR=11.91%  FNR=36.16%
+  9ft            39  Acc= 25.64%  F1= 10.71%  FPR=11.56%  FNR=20.98%
+  12ft          126  Acc= 58.73%  F1= 42.87%  FPR= 6.96%  FNR=38.46%
+  15ft           39  Acc= 38.46%  F1= 15.06%  FPR=10.22%  FNR=31.58%
+
+  SNR: 10 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 12.87%  F1= 10.67%  FPR=14.56%  FNR=48.04%
+  9ft            39  Acc= 20.51%  F1=  7.18%  FPR=14.18%  FNR=22.34%
+  12ft          126  Acc= 46.83%  F1= 33.39%  FPR= 9.14%  FNR=48.44%
+  15ft           39  Acc= 35.90%  F1= 16.89%  FPR=10.26%  FNR=32.33%
+
+  SNR: 5 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc= 17.82%  F1= 14.71%  FPR=13.21%  FNR=45.22%
+  9ft            39  Acc= 10.26%  F1=  4.76%  FPR=14.50%  FNR=25.62%
+  12ft          126  Acc= 42.06%  F1= 33.04%  FPR= 9.95%  FNR=49.77%
+  15ft           39  Acc= 23.08%  F1=  9.89%  FPR=12.76%  FNR=36.09%
+
+  SNR: 0 dB
+  Distance        N    Accuracy        F1       FPR       FNR
+  ----------------------------------------------------------
+  6ft           101  Acc=  6.93%  F1=  6.03%  FPR=15.00%  FNR=52.48%
+  9ft            39  Acc=  7.69%  F1=  3.73%  FPR=14.56%  FNR=26.30%
+  12ft          126  Acc= 35.71%  F1= 30.90%  FPR=10.81%  FNR=53.49%
+  15ft           39  Acc= 30.77%  F1= 12.14%  FPR=11.65%  FNR=33.83%
+Saved efficientnet_b0_distance_metrics.png
+
+========================================================================
+ANALYSIS 3 — UAV CONFUSION MATRIX PER SNR  |  EFFICIENTNET_B0
+========================================================================
+
+  SNR: clean  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      23        0       13        1        7        1       12
+  uav2       4       30        0        0        0        4        0
+  uav3      11        1       26        9       10        1        3
+  uav4       3       18       13        0        5        1        2
+  uav5       5        3        4        0       12       12        1
+  uav6       1       16        0        4        1       18        0
+  uav7       0        0        1        0        0        0       29
+         uav1 recall = 40.4%
+         uav2 recall = 78.9%
+         uav3 recall = 42.6%
+         uav4 recall = 0.0%
+         uav5 recall = 32.4%
+         uav6 recall = 45.0%
+         uav7 recall = 96.7%
+
+  SNR: 20 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      16        0       14        2       13        0       12
+  uav2       4       26        0        0        3        2        3
+  uav3       7        1       25        9       10        6        3
+  uav4       1       10       14        2        7        4        4
+  uav5       8        4        3        0        9       12        1
+  uav6       2       13        0        5        1       18        1
+  uav7       0        0        1        0        1        0       28
+         uav1 recall = 28.1%
+         uav2 recall = 68.4%
+         uav3 recall = 41.0%
+         uav4 recall = 4.8%
+         uav5 recall = 24.3%
+         uav6 recall = 45.0%
+         uav7 recall = 93.3%
+
+  SNR: 15 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      19        2       15        0        7        2       12
+  uav2       3       24        0        3        4        1        3
+  uav3       8        3       28       10        3        4        5
+  uav4       5       15       10        2        4        3        3
+  uav5      10        3        2        0        9       11        2
+  uav6       2        9        2        6        3       18        0
+  uav7       0        0        1        0        0        0       29
+         uav1 recall = 33.3%
+         uav2 recall = 63.2%
+         uav3 recall = 45.9%
+         uav4 recall = 4.8%
+         uav5 recall = 24.3%
+         uav6 recall = 45.0%
+         uav7 recall = 96.7%
+
+  SNR: 10 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      14        4       17        0        6        2       14
+  uav2       4       15        0        0        1        8       10
+  uav3       0        0       23       10       12       11        5
+  uav4       2       17       10        1        3        4        5
+  uav5       5        3        1        0        9       12        7
+  uav6       5       10        2        6        5        8        4
+  uav7       0        2        2        1        0        1       24
+         uav1 recall = 24.6%
+         uav2 recall = 39.5%
+         uav3 recall = 37.7%
+         uav4 recall = 2.4%
+         uav5 recall = 24.3%
+         uav6 recall = 20.0%
+         uav7 recall = 80.0%
+
+  SNR: 5 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1      10        9       15        2        3        8       10
+  uav2       6       16        0        0        5        8        3
+  uav3       3        6       23        4        7       13        5
+  uav4       3        9       11        3        8        2        6
+  uav5       6        4        1        4        4       10        8
+  uav6       1        8        0        3        6       17        5
+  uav7       0        4        2        1        4        8       11
+         uav1 recall = 17.5%
+         uav2 recall = 42.1%
+         uav3 recall = 37.7%
+         uav4 recall = 7.1%
+         uav5 recall = 10.8%
+         uav6 recall = 42.5%
+         uav7 recall = 36.7%
+
+  SNR: 0 dB  (N=305)
+          uav1     uav2     uav3     uav4     uav5     uav6     uav7
+  uav1       8       10       13        2        4        7       13
+  uav2       2       14        1        6        8        6        1
+  uav3       6        9       22        4        7        7        6
+  uav4       6       10       10        1        6        2        7
+  uav5       6       10        1        3        7        7        3
+  uav6       3       10        0        3        8       13        3
+  uav7       4       10        1        5        5        3        2
+         uav1 recall = 14.0%
+         uav2 recall = 36.8%
+         uav3 recall = 36.1%
+         uav4 recall = 2.4%
+         uav5 recall = 18.9%
+         uav6 recall = 32.5%
+         uav7 recall = 6.7%
+Saved efficientnet_b0_cm_per_snr.png
+

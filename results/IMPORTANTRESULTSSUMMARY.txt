@@ -1,0 +1,109 @@
+IMPORTANT RESULTS SUMMARY
+Generated from:
+- auc_snr_metric.csv
+- critical_snr_thresholds.csv
+- kendall_tau_dataset_matrix.csv
+- degradation_rate_noisy_transition.csv
+
+======================================================================
+1) AUC-SNR METRIC (Normalized Noise Robustness Score)
+======================================================================
+DroneRF (best to notable):
+- Hybrid CNN-ViM: 98.09%
+- ViT-Small: 97.39%
+- Swin-Tiny: 97.39%
+- VGG16-BN: 97.21%
+Lowest:
+- MobileNetV3-Large: 94.74%
+
+Genesys:
+- Best: Hybrid CNN-ViM (63.00%)
+- 2nd: Xception (59.32%)
+- 3rd: Vision Mamba (55.49%)
+Lowest:
+- ViT-Small (26.45%)
+
+VTI Droneset:
+- Best: VGG16-BN (96.8463%)
+- 2nd: Hybrid CNN-ViM (96.6444%)
+Lowest:
+- Vision Mamba (90.8325%)
+
+Noisy DroneRF:
+- Best: Swin-Tiny (97.42%)
+- 2nd: VGG16-BN (97.298%)
+- 3rd: Xception (96.408%)
+Lowest:
+- Vision Mamba (90.878%)
+
+Takeaway:
+- Top robustness shifts by dataset (Hybrid on DroneRF/Genesys, VGG16 on VTI, Swin on Noisy DroneRF).
+- Vision Mamba is consistently weakest under harsher/noisy regimes.
+
+======================================================================
+2) CRITICAL SNR THRESHOLDS (SNR@90 and SNR@95)
+======================================================================
+DroneRF:
+- Earliest SNR@95: Hybrid CNN-ViM (3.438 dB)
+- Latest SNR@95: MobileNetV3-Large (8.882 dB)
+- Most models cross 95% between ~3.4 and ~8.9 dB.
+
+Genesys:
+- All models: SNR@90 = NA, SNR@95 = NA
+- Interpretation: no model reaches 90%/95% on Genesys in reported SNR range.
+
+VTI Droneset:
+- Hybrid CNN-ViM: SNR@90 = -15 dB, SNR@95 = -15 dB
+- VGG16-BN: SNR@90 = -15 dB, SNR@95 = -12.087 dB
+- Vision Mamba: SNR@95 = +2.985 dB (latest among models)
+
+Noisy DroneRF:
+- Earliest SNR@95: Xception (-12.821 dB)
+- Close competitors: EfficientNet-B0 (-12.589), MobileNetV3-Large (-12.483)
+- Latest SNR@95: Vision Mamba (-0.857 dB)
+- Very large gap in required SNR for 95% performance between top CNNs and Vision Mamba.
+
+======================================================================
+3) RANK CORRELATION (Kendall tau across datasets)
+======================================================================
+Matrix highlights:
+- Highest agreement: VTI Droneset vs Noisy DroneRF = 0.5000
+- DroneRF vs VTI Droneset = 0.3571
+- DroneRF vs Noisy DroneRF = 0.2857
+- DroneRF vs Genesys = 0.0000
+- Genesys vs VTI Droneset = -0.2143
+- Genesys vs Noisy DroneRF = -0.1429
+
+Takeaway:
+- Genesys ranking behavior is weakly/negatively aligned with other datasets.
+- VTI and Noisy DroneRF are the most consistent pair in model ordering.
+
+======================================================================
+4) DEGRADATION RATE TABLE (Noisy DroneRF, -20 to -12 dB)
+======================================================================
+Delta Acc per dB (higher = faster recovery in transition zone):
+1) MobileNetV3-Large: +4.9000 pp/dB
+2) EfficientNet-B0: +4.7750 pp/dB
+3) Xception: +4.5375 pp/dB
+4) ViT-Small: +3.8375 pp/dB
+5) Swin-Tiny: +3.6875 pp/dB
+6) VGG16-BN: +3.4500 pp/dB
+7) Hybrid CNN-ViM: +3.3125 pp/dB
+8) Vision Mamba: +2.1000 pp/dB
+
+End-point deltas (-20 -> -12 dB):
+- Largest gain: MobileNetV3-Large (+39.2 pp)
+- Smallest gain: Vision Mamba (+16.8 pp)
+
+Takeaway:
+- Transition-zone recovery speed strongly favors CNN family models.
+- Vision Mamba is the clear laggard in low-SNR recovery dynamics.
+
+======================================================================
+OVERALL NARRATIVE-READY MESSAGE
+======================================================================
+- There is no single universally best model across all datasets.
+- CNN-based models dominate transition-zone recovery and threshold efficiency.
+- Genesys behaves as a domain-shift stress test: rankings diverge and no model reaches 90%.
+- VTI and Noisy DroneRF are the most rank-consistent pair.
+- Vision Mamba remains systematically less robust under noisy/low-SNR conditions.

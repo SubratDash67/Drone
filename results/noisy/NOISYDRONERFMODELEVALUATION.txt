@@ -1,0 +1,196 @@
+NOISY DRONERF — MODEL EVALUATION RESULTS
+SNR Range: -20 dB to +30 dB (even steps)  |  No clean condition available
+Selected SNRs reported: full transition zone (-20 to -8 dB) + plateau checkpoints
+================================================================================
+
+  Best Validation Accuracy (reported during training):
+    VGG16-BN            : 97.48%
+    Xception            : 97.11%
+    Swin-Tiny           : 96.84%
+    EfficientNet-B0     : 96.54%
+    ViT-Small           : 96.28%
+    MobileNetV3-Large   : 95.91%
+    Hybrid CNN-ViM      : 94.85%
+    Vision Mamba        : 90.35%
+
+
+================================================================================
+TABLE 1: PER-SNR METRICS — ALL 8 MODELS
+         Selected SNRs: -20, -18, -16, -14, -12, -10, -8, -6, 0, +10, +20, +30
+================================================================================
+
+--- SNR = -20 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           115     69.6     62.3    7.5    41.8
+  Xception            99     62.6     54.1    8.5    48.3
+  Swin-Tiny          115     69.6     61.3    7.7    42.1
+  EfficientNet-B0     99     59.6     51.2    9.2    54.1
+  ViT-Small           99     62.6     52.1    8.6    48.9
+  MobileNetV3-Large   99     58.6     48.8    9.3    52.3
+  Hybrid CNN-ViM     115     67.0     58.9    8.0    40.5
+  Vision Mamba       115     59.1     51.9    9.7    53.0
+
+--- SNR = -18 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           117     73.5     67.9    7.9    35.2
+  Xception            99     69.7     62.2    8.4    41.8
+  Swin-Tiny          117     76.9     72.1    6.8    26.7
+  EfficientNet-B0     99     64.7     55.9    9.6    44.3
+  ViT-Small           99     67.7     59.8    9.0    42.7
+  MobileNetV3-Large   99     67.7     61.7    8.8    40.6
+  Hybrid CNN-ViM     117     74.4     71.4    6.7    29.7
+  Vision Mamba       117     69.2     66.7    7.5    44.3
+
+--- SNR = -16 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN            81     92.6     92.1    1.9    15.7
+  Xception           112     90.2     90.1    2.5    13.8
+  Swin-Tiny           81     90.1     89.3    2.5    20.8
+  EfficientNet-B0    112     81.2     81.1    4.2    32.5
+  ViT-Small          112     81.2     79.7    5.1    32.7
+  MobileNetV3-Large  112     83.0     82.5    4.1    32.3
+  Hybrid CNN-ViM      81     87.7     86.3    2.8    29.6
+  Vision Mamba        81     72.8     68.8    6.3    42.8
+
+--- SNR = -14 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           101     97.0     97.1    0.6     1.4
+  Xception            94     89.4     88.8    2.8    14.9
+  Swin-Tiny          101     96.0     96.1    0.8     2.2
+  EfficientNet-B0     94     88.3     87.4    3.0    16.7
+  ViT-Small           94     89.4     88.8    2.8    14.9
+  MobileNetV3-Large   94     86.2     85.5    3.5    17.7
+  Hybrid CNN-ViM     101     88.1     88.2    2.5    10.5
+  Vision Mamba       101     76.2     75.0    5.7    49.7
+
+--- SNR = -12 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           108     97.2     97.2    0.8     2.9
+  Xception            89     98.9     98.9    0.4     0.8
+  Swin-Tiny          108     99.1     99.1    0.3     1.0
+  EfficientNet-B0     89     97.8     97.7    0.8     1.5
+  ViT-Small           89     93.3     93.1    1.9     9.9
+  MobileNetV3-Large   89     97.8     97.7    0.8     1.5
+  Hybrid CNN-ViM     108     93.5     93.4    1.4     5.4
+  Vision Mamba       108     75.9     75.7    5.1    25.9
+
+--- SNR = -10 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           107     99.1     99.0    0.2     3.6
+  Xception           108     98.2     98.2    0.3     1.0
+  Swin-Tiny          107     98.1     98.1    0.5     4.0
+  EfficientNet-B0    108     96.3     96.2    0.8     4.2
+  ViT-Small          108     99.1     99.1    0.1     0.3
+  MobileNetV3-Large  108     98.2     98.2    0.4     1.0
+  Hybrid CNN-ViM     107     98.1     98.1    0.4     4.0
+  Vision Mamba       107     87.8     87.6    2.6    18.0
+
+--- SNR = -8 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           101     98.0     98.0    0.5     2.1
+  Xception           107    100.0    100.0    0.0     0.0
+  Swin-Tiny          101     98.0     98.0    0.5     2.1
+  EfficientNet-B0    107    100.0    100.0    0.0     0.0
+  ViT-Small          107    100.0    100.0    0.0     0.0
+  MobileNetV3-Large  107     98.1     98.1    0.6     1.3
+  Hybrid CNN-ViM     101     97.0     97.1    0.5     2.4
+  Vision Mamba       101     88.1     87.8    2.7    13.9
+
+--- SNR = -6 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN            96    100.0    100.0    0.0     0.0
+  Xception           109    100.0    100.0    0.0     0.0
+  Swin-Tiny           96    100.0    100.0    0.0     0.0
+  EfficientNet-B0    109     99.1     99.1    0.3     0.7
+  ViT-Small          109     99.1     99.1    0.3     0.7
+  MobileNetV3-Large  109     99.1     99.1    0.3     0.7
+  Hybrid CNN-ViM      96     99.0     99.0    0.2     0.6
+  Vision Mamba        96     93.8     93.5    1.3     3.4
+
+--- SNR = 0 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           104    100.0    100.0    0.0     0.0
+  Xception           105    100.0    100.0    0.0     0.0
+  Swin-Tiny          104    100.0    100.0    0.0     0.0
+  EfficientNet-B0    105    100.0    100.0    0.0     0.0
+  ViT-Small          105     98.1     98.1    0.3     3.8
+  MobileNetV3-Large  105    100.0    100.0    0.0     0.0
+  Hybrid CNN-ViM     104     99.0     99.1    0.1     0.3
+  Vision Mamba       104     95.2     95.2    0.9     6.8
+
+--- SNR = +10 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN            89    100.0    100.0    0.0     0.0
+  Xception            95     97.9     97.9    0.5     2.3
+  Swin-Tiny           89    100.0    100.0    0.0     0.0
+  EfficientNet-B0     95     97.9     97.9    0.5     2.3
+  ViT-Small           95     99.0     98.9    0.3     2.0
+  MobileNetV3-Large   95     97.9     97.9    0.5     2.7
+  Hybrid CNN-ViM      89     97.8     97.8    0.4     0.6
+  Vision Mamba        89     98.9     98.9    0.2     0.3
+
+--- SNR = +20 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN            94     98.9     99.0    0.2     0.2
+  Xception           108     99.1     99.1    0.2     0.3
+  Swin-Tiny           94     98.9     99.0    0.2     0.2
+  EfficientNet-B0    108    100.0    100.0    0.0     0.0
+  ViT-Small          108     99.1     99.1    0.2     0.3
+  MobileNetV3-Large  108     98.2     98.2    0.3     0.7
+  Hybrid CNN-ViM      94     96.8     96.9    0.5     0.8
+  Vision Mamba        94     95.7     95.9    0.9     2.5
+
+--- SNR = +30 dB ---
+  Model               N      Acc%     F1%    FPR%    FNR%
+  --------------------------------------------------------
+  VGG16-BN           118     98.3     98.3    0.3     0.4
+  Xception            95     99.0     99.0    0.2     0.3
+  Swin-Tiny          118     99.2     99.2    0.1     0.2
+  EfficientNet-B0     95     99.0     99.0    0.2     0.3
+  ViT-Small           95     96.8     96.8    0.6     3.9
+  MobileNetV3-Large   95     96.8     96.9    0.5     0.9
+  Hybrid CNN-ViM     118     95.8     95.9    0.7     1.0
+  Vision Mamba       118     92.4     92.5    1.4     3.4
+
+================================================================================
+PERFORMANCE THRESHOLD OBSERVATIONS
+================================================================================
+
+  The -16 to -12 dB range is the critical transition zone across all models.
+  Below -16 dB every model degrades substantially (58–77%). By -12 dB, VGG,
+  Xception, Swin, MobileNet, and EfficientNet all recover to ≥97%, while
+  Hybrid (93.5%) and Vision Mamba (75.9%) lag significantly.
+
+  VGG16-BN shows the sharpest low-SNR recovery: jumping from 73.5% at -18 dB
+  to 97.0% at -14 dB — a 23.5 pp gain in a single step, the largest of any
+  model at that transition. Swin-Tiny reaches 99.1% by -12 dB, the highest of
+  all models at that SNR.
+
+  Hybrid CNN-ViM underperforms VGG16-BN and Swin-Tiny throughout -20 to -12 dB
+  by 4–9 pp, and continues to trail at high SNR (+18 to +30 dB, where it sits
+  1–4 pp below top CNN models). This suggests the hybrid architecture adds
+  complexity without robustness gains on this dataset.
+
+  Vision Mamba is the clear low-SNR outlier. While all other models plateau at
+  ≥97% from -10 dB onward, Vision Mamba remains at 87.8% at -10 dB and 88.1%
+  at -8 dB, only crossing 95% from 0 dB onward. At high SNR (+20 to +30 dB)
+  it also trails by 3–7 pp vs. top models, consistent with its lower best val
+  accuracy (90.35%).
+
+  At ≥0 dB, all models except Vision Mamba perform at or above 97% consistently,
+  confirming the task is well-solved under moderate to high signal quality.
+
+================================================================================
+END OF REPORT
+================================================================================

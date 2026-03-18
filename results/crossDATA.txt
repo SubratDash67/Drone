@@ -1,0 +1,215 @@
+SUMMARY — Best Validation Accuracy
+
+  vgg16_bn_head_only:
+    Seed  42: 48.98%
+    Seed 123: 49.16%
+    Seed   7: 49.16%
+    Mean ± Std: 49.10% ± 0.09%
+
+  vgg16_bn_full:
+    Seed  42: 86.22%
+    Seed 123: 86.96%
+    Seed   7: 86.59%
+    Mean ± Std: 86.59% ± 0.30%
+
+  xception_head_only:
+    Seed  42: 51.58%
+    Seed 123: 52.33%
+    Seed   7: 52.33%
+    Mean ± Std: 52.08% ± 0.35%
+
+  xception_full:
+    Seed  42: 82.68%
+    Seed 123: 80.07%
+    Seed   7: 81.56%
+    Mean ± Std: 81.44% ± 1.07%
+
+Evaluation utilities defined.
+
+--- vgg16_bn_head_only / seed=42 ---
+  Overall: Acc=46.65%  F1=41.92%
+  SNR   0 dB: Acc=  47.9%  F1=  40.5%  FPR= 21.9%  FNR= 70.5%  (N=96)
+  SNR   5 dB: Acc=  45.5%  F1=  39.2%  FPR= 22.9%  FNR= 72.0%  (N=101)
+  SNR  10 dB: Acc=  44.0%  F1=  40.2%  FPR= 23.0%  FNR= 72.5%  (N=91)
+  SNR  15 dB: Acc=  51.0%  F1=  46.1%  FPR= 20.9%  FNR= 69.2%  (N=98)
+  SNR  20 dB: Acc=  48.8%  F1=  42.9%  FPR= 22.7%  FNR= 72.0%  (N=86)
+  SNR  clean: Acc=  40.9%  F1=  32.9%  FPR= 22.1%  FNR= 69.8%  (N=66)
+
+--- vgg16_bn_head_only / seed=123 ---
+  Overall: Acc=47.21%  F1=41.5%
+  SNR   0 dB: Acc=  50.0%  F1=  44.9%  FPR= 21.1%  FNR= 69.2%  (N=96)
+  SNR   5 dB: Acc=  42.6%  F1=  38.0%  FPR= 23.9%  FNR= 73.4%  (N=101)
+  SNR  10 dB: Acc=  55.0%  F1=  48.6%  FPR= 20.6%  FNR= 68.6%  (N=91)
+  SNR  15 dB: Acc=  45.9%  F1=  39.4%  FPR= 23.2%  FNR= 72.4%  (N=98)
+  SNR  20 dB: Acc=  47.7%  F1=  40.8%  FPR= 23.4%  FNR= 72.9%  (N=86)
+  SNR  clean: Acc=  40.9%  F1=  33.5%  FPR= 21.5%  FNR= 69.8%  (N=66)
+
+--- vgg16_bn_head_only / seed=7 ---
+  Overall: Acc=46.28%  F1=41.57%
+  SNR   0 dB: Acc=  47.9%  F1=  42.8%  FPR= 21.6%  FNR= 70.5%  (N=96)
+  SNR   5 dB: Acc=  40.6%  F1=  35.8%  FPR= 24.9%  FNR= 74.9%  (N=101)
+  SNR  10 dB: Acc=  50.5%  F1=  46.0%  FPR= 21.2%  FNR= 70.0%  (N=91)
+  SNR  15 dB: Acc=  51.0%  F1=  46.0%  FPR= 20.8%  FNR= 69.2%  (N=98)
+  SNR  20 dB: Acc=  45.4%  F1=  39.2%  FPR= 24.3%  FNR= 74.2%  (N=86)
+  SNR  clean: Acc=  40.9%  F1=  33.5%  FPR= 21.5%  FNR= 69.8%  (N=66)
+
+--- vgg16_bn_full / seed=42 ---
+  Overall: Acc=88.66%  F1=88.65%
+  SNR   0 dB: Acc=  69.8%  F1=  67.2%  FPR= 12.4%  FNR= 45.3%  (N=96)
+  SNR   5 dB: Acc=  86.1%  F1=  86.0%  FPR=  5.5%  FNR= 14.5%  (N=101)
+  SNR  10 dB: Acc=  92.3%  F1=  92.3%  FPR=  3.0%  FNR=  4.7%  (N=91)
+  SNR  15 dB: Acc=  96.9%  F1=  96.9%  FPR=  1.3%  FNR=  1.8%  (N=98)
+  SNR  20 dB: Acc=  93.0%  F1=  93.1%  FPR=  2.7%  FNR=  3.9%  (N=86)
+  SNR  clean: Acc=  97.0%  F1=  97.0%  FPR=  1.3%  FNR=  2.1%  (N=66)
+
+--- vgg16_bn_full / seed=123 ---
+  Overall: Acc=89.22%  F1=89.21%
+  SNR   0 dB: Acc=  77.1%  F1=  76.1%  FPR=  9.1%  FNR= 34.6%  (N=96)
+  SNR   5 dB: Acc=  83.2%  F1=  83.0%  FPR=  6.7%  FNR= 20.3%  (N=101)
+  SNR  10 dB: Acc=  91.2%  F1=  91.4%  FPR=  3.1%  FNR=  7.2%  (N=91)
+  SNR  15 dB: Acc=  96.9%  F1=  96.9%  FPR=  1.3%  FNR=  1.8%  (N=98)
+  SNR  20 dB: Acc=  93.0%  F1=  93.1%  FPR=  2.7%  FNR=  3.9%  (N=86)
+  SNR  clean: Acc=  97.0%  F1=  96.9%  FPR=  1.4%  FNR=  2.5%  (N=66)
+
+--- vgg16_bn_full / seed=7 ---
+  Overall: Acc=88.85%  F1=88.83%
+  SNR   0 dB: Acc=  70.8%  F1=  69.3%  FPR= 12.0%  FNR= 40.9%  (N=96)
+  SNR   5 dB: Acc=  85.2%  F1=  84.9%  FPR=  5.9%  FNR= 16.5%  (N=101)
+  SNR  10 dB: Acc=  93.4%  F1=  93.4%  FPR=  2.7%  FNR=  3.9%  (N=91)
+  SNR  15 dB: Acc=  96.9%  F1=  96.9%  FPR=  1.3%  FNR=  1.8%  (N=98)
+  SNR  20 dB: Acc=  93.0%  F1=  93.1%  FPR=  2.7%  FNR=  3.9%  (N=86)
+  SNR  clean: Acc=  97.0%  F1=  96.9%  FPR=  1.4%  FNR=  2.5%  (N=66)
+
+--- xception_head_only / seed=42 ---
+  Overall: Acc=53.16%  F1=48.94%
+  SNR   0 dB: Acc=  46.9%  F1=  36.3%  FPR= 22.4%  FNR= 71.2%  (N=96)
+  SNR   5 dB: Acc=  48.5%  F1=  41.5%  FPR= 21.8%  FNR= 70.2%  (N=101)
+  SNR  10 dB: Acc=  53.9%  F1=  49.9%  FPR= 19.6%  FNR= 63.6%  (N=91)
+  SNR  15 dB: Acc=  51.0%  F1=  48.3%  FPR= 20.9%  FNR= 64.8%  (N=98)
+  SNR  20 dB: Acc=  64.0%  F1=  60.2%  FPR= 16.2%  FNR= 57.2%  (N=86)
+  SNR  clean: Acc=  57.6%  F1=  52.5%  FPR= 16.1%  FNR= 59.5%  (N=66)
+
+--- xception_head_only / seed=123 ---
+  Overall: Acc=53.16%  F1=49.04%
+  SNR   0 dB: Acc=  46.9%  F1=  36.3%  FPR= 22.4%  FNR= 71.2%  (N=96)
+  SNR   5 dB: Acc=  47.5%  F1=  41.2%  FPR= 22.2%  FNR= 70.7%  (N=101)
+  SNR  10 dB: Acc=  55.0%  F1=  50.9%  FPR= 19.3%  FNR= 63.1%  (N=91)
+  SNR  15 dB: Acc=  50.0%  F1=  46.9%  FPR= 21.2%  FNR= 65.5%  (N=98)
+  SNR  20 dB: Acc=  65.1%  F1=  61.5%  FPR= 15.7%  FNR= 56.5%  (N=86)
+  SNR  clean: Acc=  57.6%  F1=  52.8%  FPR= 16.0%  FNR= 59.5%  (N=66)
+
+--- xception_head_only / seed=7 ---
+  Overall: Acc=53.9%  F1=49.85%
+  SNR   0 dB: Acc=  46.9%  F1=  37.1%  FPR= 22.4%  FNR= 71.2%  (N=96)
+  SNR   5 dB: Acc=  48.5%  F1=  42.1%  FPR= 21.7%  FNR= 70.1%  (N=101)
+  SNR  10 dB: Acc=  55.0%  F1=  51.7%  FPR= 19.1%  FNR= 60.1%  (N=91)
+  SNR  15 dB: Acc=  52.0%  F1=  49.1%  FPR= 20.3%  FNR= 64.2%  (N=98)
+  SNR  20 dB: Acc=  65.1%  F1=  61.5%  FPR= 15.7%  FNR= 56.5%  (N=86)
+  SNR  clean: Acc=  59.1%  F1=  54.1%  FPR= 15.8%  FNR= 59.1%  (N=66)
+
+--- xception_full / seed=42 ---
+  Overall: Acc=83.09%  F1=83.12%
+  SNR   0 dB: Acc=  64.6%  F1=  63.5%  FPR= 14.8%  FNR= 44.1%  (N=96)
+  SNR   5 dB: Acc=  70.3%  F1=  70.3%  FPR= 11.7%  FNR= 28.0%  (N=101)
+  SNR  10 dB: Acc=  89.0%  F1=  89.3%  FPR=  3.9%  FNR=  8.3%  (N=91)
+  SNR  15 dB: Acc=  93.9%  F1=  93.9%  FPR=  2.5%  FNR=  3.7%  (N=98)
+  SNR  20 dB: Acc=  89.5%  F1=  89.5%  FPR=  4.3%  FNR=  6.2%  (N=86)
+  SNR  clean: Acc=  97.0%  F1=  97.0%  FPR=  1.3%  FNR=  2.1%  (N=66)
+
+--- xception_full / seed=123 ---
+  Overall: Acc=83.09%  F1=83.09%
+  SNR   0 dB: Acc=  65.6%  F1=  64.2%  FPR= 14.2%  FNR= 46.0%  (N=96)
+  SNR   5 dB: Acc=  70.3%  F1=  70.3%  FPR= 11.7%  FNR= 28.0%  (N=101)
+  SNR  10 dB: Acc=  89.0%  F1=  89.1%  FPR=  3.8%  FNR=  6.1%  (N=91)
+  SNR  15 dB: Acc=  93.9%  F1=  93.8%  FPR=  2.4%  FNR=  3.7%  (N=98)
+  SNR  20 dB: Acc=  88.4%  F1=  88.3%  FPR=  4.6%  FNR=  6.7%  (N=86)
+  SNR  clean: Acc=  97.0%  F1=  97.0%  FPR=  1.3%  FNR=  2.1%  (N=66)
+
+--- xception_full / seed=7 ---
+  Overall: Acc=81.78%  F1=81.73%
+  SNR   0 dB: Acc=  62.5%  F1=  60.5%  FPR= 15.3%  FNR= 47.3%  (N=96)
+  SNR   5 dB: Acc=  67.3%  F1=  67.2%  FPR= 12.2%  FNR= 30.4%  (N=101)
+  SNR  10 dB: Acc=  90.1%  F1=  90.2%  FPR=  3.6%  FNR=  5.3%  (N=91)
+  SNR  15 dB: Acc=  92.9%  F1=  92.8%  FPR=  2.9%  FNR=  6.5%  (N=98)
+  SNR  20 dB: Acc=  88.4%  F1=  88.4%  FPR=  4.7%  FNR=  6.7%  (N=86)
+  SNR  clean: Acc=  95.5%  F1=  95.4%  FPR=  2.0%  FNR=  3.3%  (N=66)
+
+vgg16_bn_head_only
+     SNR      Acc (mean±std)       F1 (mean±std)
+    0 dB   48.61 ±  0.98%     42.73 ±  1.77%
+    5 dB   42.90 ±  2.03%     37.67 ±  1.45%
+   10 dB   49.82 ±  4.52%     44.93 ±  3.48%
+   15 dB   49.32 ±  2.40%     43.82 ±  3.16%
+   20 dB   47.29 ±  1.45%     40.94 ±  1.51%
+   clean   40.91 ±  0.00%     33.27 ±  0.30%
+ Overall   46.72 ±  0.38%
+
+vgg16_bn_full
+     SNR      Acc (mean±std)       F1 (mean±std)
+    0 dB   72.57 ±  3.22%     70.89 ±  3.79%
+    5 dB   84.82 ±  1.23%     84.65 ±  1.26%
+   10 dB   92.31 ±  0.90%     92.40 ±  0.83%
+   15 dB   96.94 ±  0.00%     96.94 ±  0.00%
+   20 dB   93.02 ±  0.00%     93.06 ±  0.00%
+   clean   96.97 ±  0.00%     96.95 ±  0.01%
+ Overall   88.91 ±  0.23%
+
+xception_head_only
+     SNR      Acc (mean±std)       F1 (mean±std)
+    0 dB   46.88 ±  0.00%     36.57 ±  0.40%
+    5 dB   48.18 ±  0.47%     41.59 ±  0.40%
+   10 dB   54.58 ±  0.52%     50.83 ±  0.75%
+   15 dB   51.02 ±  0.83%     48.09 ±  0.88%
+   20 dB   64.73 ±  0.55%     61.05 ±  0.59%
+   clean   58.08 ±  0.71%     53.12 ±  0.70%
+ Overall   53.41 ±  0.35%
+
+xception_full
+     SNR      Acc (mean±std)       F1 (mean±std)
+    0 dB   64.23 ±  1.30%     62.73 ±  1.62%
+    5 dB   69.31 ±  1.40%     69.26 ±  1.45%
+   10 dB   89.38 ±  0.52%     89.55 ±  0.49%
+   15 dB   93.54 ±  0.48%     93.52 ±  0.47%
+   20 dB   88.76 ±  0.55%     88.74 ±  0.56%
+   clean   96.46 ±  0.72%     96.46 ±  0.73%
+ Overall   82.65 ±  0.61%
+
+vgg16_bn_head_only  vs  ImageNet-pretrained vgg16_bn
+     SNR      NoisyRF (mean±std)    ImageNet     Δ Acc
+    0 dB   48.61 ±  0.98%      86.5%    -37.89%
+    5 dB   42.90 ±  2.03%      95.0%    -52.10%
+   10 dB   49.82 ±  4.52%     100.0%    -50.18%
+   15 dB   49.32 ±  2.40%      99.0%    -49.68%
+   20 dB   47.29 ±  1.45%      98.8%    -51.51%
+   clean   40.91 ±  0.00%     100.0%    -59.09%
+ Overall   46.72 ±  0.38%      95.9%    -49.18%
+
+vgg16_bn_full  vs  ImageNet-pretrained vgg16_bn
+     SNR      NoisyRF (mean±std)    ImageNet     Δ Acc
+    0 dB   72.57 ±  3.22%      86.5%    -13.93%
+    5 dB   84.82 ±  1.23%      95.0%    -10.18%
+   10 dB   92.31 ±  0.90%     100.0%    -7.69%
+   15 dB   96.94 ±  0.00%      99.0%    -2.06%
+   20 dB   93.02 ±  0.00%      98.8%    -5.78%
+   clean   96.97 ±  0.00%     100.0%    -3.03%
+ Overall   88.91 ±  0.23%      95.9%    -6.99%
+
+xception_head_only  vs  ImageNet-pretrained xception
+     SNR      NoisyRF (mean±std)    ImageNet     Δ Acc
+    0 dB   46.88 ±  0.00%      79.2%    -32.32%
+    5 dB   48.18 ±  0.47%      94.1%    -45.92%
+   10 dB   54.58 ±  0.52%      96.7%    -42.12%
+   15 dB   51.02 ±  0.83%     100.0%    -48.98%
+   20 dB   64.73 ±  0.55%      96.5%    -31.77%
+   clean   58.08 ±  0.71%      98.5%    -40.42%
+ Overall   53.41 ±  0.35%      94.6%    -41.19%
+
+xception_full  vs  ImageNet-pretrained xception
+     SNR      NoisyRF (mean±std)    ImageNet     Δ Acc
+    0 dB   64.23 ±  1.30%      79.2%    -14.97%
+    5 dB   69.31 ±  1.40%      94.1%    -24.79%
+   10 dB   89.38 ±  0.52%      96.7%    -7.32%
+   15 dB   93.54 ±  0.48%     100.0%    -6.46%
+   20 dB   88.76 ±  0.55%      96.5%    -7.74%
+   clean   96.46 ±  0.72%      98.5%    -2.04%
+ Overall   82.65 ±  0.61%      94.6%    -11.95%

@@ -1,0 +1,188 @@
+DRONERF — STATISTICAL EVALUATION: NUMBERS
+SEED=42
+================================================================================
+
+NOTE: DroneRF has 6 SNR conditions (0, 5, 10, 15, 20 dB + clean reported
+      as +100 dB in logs). Total test set N = 538.
+
+================================================================================
+TABLE 1: COCHRAN'S Q TEST — OVERALL (all 8 models, full test set)
+================================================================================
+
+  Q = 29.12,  df = 7,  p = 1.38e-04
+  Decision: REJECT null hypothesis — classifiers differ significantly.
+
+================================================================================
+TABLE 2: COCHRAN'S Q TEST — PER SNR LEVEL
+================================================================================
+
+  SNR         N        Q        p-value     Significant?
+  -------------------------------------------------------
+   +0 dB     96      18.39    1.03e-02          YES
+   +5 dB    101      11.70    1.11e-01           no
+  +10 dB     91       9.08    2.47e-01           no
+  +15 dB     98       4.00    7.80e-01           no
+  +20 dB     86       8.81    2.67e-01           no
+  clean       66       8.62    2.81e-01           no
+
+================================================================================
+TABLE 3: McNEMAR TEST — TARGETED PAIRS (Overall Test Set, Holm-Bonferroni adj.)
+================================================================================
+
+  Pair                                    Raw p       Adj p      Reject?
+  -----------------------------------------------------------------------
+  hybrid        vs vim                   0.2963      1.0000       no
+  hybrid        vs swin_tiny             0.3588      1.0000       no
+  hybrid        vs efficientnet_b0       0.0010      0.0101      YES ***
+  vim           vs swin_tiny             0.8638      1.0000       no
+  vim           vs vit_small             0.8638      1.0000       no
+  swin_tiny     vs vit_small             0.8383      1.0000       no
+  efficientnet_b0 vs mobilenetv3         0.8676      1.0000       no
+  xception      vs vgg16_bn              0.0367      0.2937       no
+  hybrid        vs xception              0.0012      0.0110      YES ***
+  vim           vs efficientnet_b0       0.0714      0.5000       no
+
+================================================================================
+TABLE 4: McNEMAR RAW P-VALUE MATRIX (all pairs, full test set)
+================================================================================
+
+  (* = raw p < 0.05, before correction)
+
+                   vgg16_bn  mobilenet  effnet_b0  xception  vit_small  swin_tiny    vim   hybrid
+  vgg16_bn              ---   0.0119*    0.0328*    0.0367*    1.0000     1.0000    1.0000  0.2636
+  mobilenetv3       0.0119*        ---   0.8676     0.8774     0.0206*    0.0124*   0.0449* 0.0007*
+  efficientnet_b0   0.0328*    0.8676         ---   0.8802     0.0206*    0.0177*   0.0714  0.0010*
+  xception          0.0367*    0.8774    0.8802          ---   0.0216*    0.0108*   0.1048  0.0012*
+  vit_small         1.0000     0.0206*   0.0206*    0.0216*        ---    0.8383    0.8638  0.3827
+  swin_tiny         1.0000     0.0124*   0.0177*    0.0108*    0.8383         ---   0.8638  0.3588
+  vim               1.0000     0.0449*   0.0714     0.1048     0.8638     0.8638        ---  0.2963
+  hybrid            0.2636     0.0007*   0.0010*    0.0012*    0.3827     0.3588    0.2963      ---
+
+================================================================================
+TABLE 5: McNEMAR PER-SNR — TARGETED PAIRS (raw p / adj p)
+================================================================================
+
+  NOTE: No pair reaches significance at any individual SNR after
+        Holm-Bonferroni correction. Raw p values shown for reference.
+
+  SNR         hybrid   hybrid    hybrid   vim vs   vim vs   swin vs  effnet   xcept   hybrid   vim vs
+              vs vim   vs swin   vs eff   swin     vit_s    vit_s    vs mob   vs vgg  vs xcpt  vs eff
+  ---------------------------------------------------------------------------------------------------
+   +0 dB     1.0000   0.3865   0.0056   0.6464   0.6625   0.8026   0.5023  0.1687  0.0218  0.0311
+   +5 dB     0.3428   1.0000   0.1824   0.5050   0.2888   1.0000   0.5465  1.0000  0.3711  1.0000
+  +10 dB     1.0000   1.0000   0.6171   1.0000   1.0000   1.0000   0.6171  0.2482  0.6171  0.2482
+  +15 dB     1.0000   1.0000   1.0000   1.0000   0.4795   1.0000   1.0000  1.0000  1.0000  1.0000
+  +20 dB     1.0000   1.0000   1.0000   0.4795   1.0000   0.4795   1.0000  0.4795  0.2482  1.0000
+  clean      1.0000   1.0000   1.0000   0.4795   0.4795   1.0000   1.0000  1.0000  1.0000  0.4795
+
+================================================================================
+TABLE 6: FRIEDMAN TEST + NEMENYI POST-HOC
+================================================================================
+
+  Conditions: 6 SNR levels  |  Models: 8
+  Friedman chi2 = 11.60,  df = 7,  p = 1.15e-01
+  Decision: Null hypothesis NOT rejected — no significant rank differences.
+
+  Mean Ranks (lower = better performance across SNR levels):
+  Model               Mean Rank
+  ------------------------------
+  hybrid                  2.75
+  swin_tiny               3.50
+  vgg16_bn                3.92
+  vit_small               3.92
+  vim                     4.75
+  efficientnet_b0         5.33
+  mobilenetv3             5.83
+  xception                6.00
+
+  NOTE: Nemenyi post-hoc not computed as omnibus test did not reject.
+
+================================================================================
+TABLE 7: INDIVIDUAL MODEL PERFORMANCE — OVERALL TEST SET
+================================================================================
+
+  Model               Acc%     F1%    FPR%   FNR%
+  -------------------------------------------------
+  hybrid              97.40    97.39   1.08   1.61
+  vit_small           96.47    96.47   1.44   3.97
+  swin_tiny           96.47    96.47   1.49   3.64
+  vim                 96.10    96.09   1.63   2.41
+  vgg16_bn            96.28    96.28   1.55   4.55
+  xception            93.87    93.86   2.54   6.56
+  mobilenetv3         93.49    93.51   2.72   6.12
+  efficientnet_b0     93.49    93.51   2.75   5.33
+
+================================================================================
+TABLE 8: ENSEMBLE ANALYSIS — OVERALL TEST SET
+================================================================================
+
+  Reference: Best single model = Hybrid CNN-ViM (97.40%)
+
+  Ensemble                         Method       Acc%    F1%    FPR%   FNR%
+  -------------------------------------------------------------------------
+  All 8 Models                     majority    98.33   98.33   0.71   1.03
+  All 8 Models                     soft_avg    98.33   98.33   0.71   1.03
+  Hybrid + ViM                     majority    97.40   97.39   1.08   1.61
+  Hybrid + ViM                     soft_avg    97.21   97.21   1.19   1.73
+  Hybrid + Swin                    majority    97.40   97.39   1.08   1.61
+  Hybrid + Swin                    soft_avg    97.40   97.40   1.10   1.93
+  ViM + Swin                       majority    96.10   96.09   1.63   2.41
+  ViM + Swin                       soft_avg    97.21   97.21   1.18   2.38
+  Hybrid + ViM + Swin              majority    98.33   98.33   0.71   1.03
+  Hybrid + ViM + Swin              soft_avg    98.51   98.51   0.63   0.92
+  CNNs only                        majority    97.03   97.02   1.23   3.63
+  CNNs only                        soft_avg    96.65   96.65   1.42   4.19
+  Transformers only                majority    96.47   96.47   1.44   3.97
+  Transformers only                soft_avg    97.40   97.40   1.10   2.27
+  SSMs only                        majority    96.10   96.09   1.63   2.41
+  SSMs only                        soft_avg    97.21   97.21   1.19   1.73
+  Hybrid+EfficientNet+Swin         majority    97.96   97.96   0.87   1.60
+  Hybrid+EfficientNet+Swin         soft_avg    98.14   98.14   0.79   1.48
+  ViM+ViT+Swin                     majority    98.14   98.14   0.79   1.48
+  ViM+ViT+Swin                     soft_avg    98.14   98.14   0.79   1.80
+  Hybrid+ViM+Xception+Swin         majority    97.96   97.95   0.87   1.26
+  Hybrid+ViM+Xception+Swin         soft_avg    98.14   98.14   0.79   1.48
+
+================================================================================
+TABLE 9: McNEMAR — BEST ENSEMBLES vs BEST SINGLE MODEL (Hybrid, 97.40%)
+================================================================================
+
+  Ensemble                          Ens Acc%    Raw p     Adj p    Sig?
+  -----------------------------------------------------------------------
+  Hybrid + ViM        (soft)         97.21%    1.0000    1.0000     no
+  Hybrid + Swin       (soft)         97.40%    0.7893    1.0000     no
+  Hybrid + ViM + Swin (soft)         98.51%    0.1138    0.4554     no
+  All 8 Models        (soft)         98.33%    0.2278    0.6834     no
+
+================================================================================
+TABLE 10: ENSEMBLE PER-SNR ACCURACY (soft vote)
+================================================================================
+
+  SNR       N    H+ViM   H+Swin  H+ViM+S  All 8   Best Single (model)
+  -----------------------------------------------------------------------
+   +0 dB   96    89.6%   89.6%    93.8%   92.7%   90.6%  (hybrid)
+   +5 dB  101    98.0%   98.0%    99.0%   99.0%   97.0%  (vit_small)
+  +10 dB   91   100.0%   98.9%    98.9%  100.0%  100.0%  (vgg16_bn)
+  +15 dB   98    99.0%  100.0%   100.0%  100.0%  100.0%  (effnet_b0)
+  +20 dB   86    98.8%   98.8%   100.0%   98.8%  100.0%  (hybrid)
+  clean    66    98.5%  100.0%   100.0%  100.0%  100.0%  (vgg16_bn)
+
+================================================================================
+TABLE 11: ENSEMBLE DIVERSITY — PAIRWISE DISAGREEMENT RATE (%)
+================================================================================
+
+                   vgg16_bn  mobilenet  effnet_b0  xception  vit_small  swin_tiny    vim   hybrid
+  vgg16_bn              ---       6.3       8.2       6.9       4.8        4.6       5.8     3.9
+  mobilenetv3           6.3       ---       6.7       8.0       7.8        6.9       7.8     6.5
+  efficientnet_b0       8.2       6.7       ---       8.2       7.8        7.6       9.7     6.9
+  xception              6.9       8.0       8.2       ---       6.1        5.2       8.6     5.8
+  vit_small             4.8       7.8       7.8       6.1       ---        4.6       6.3     4.1
+  swin_tiny             4.6       6.9       7.6       5.2       4.6        ---       6.3     3.5
+  vim                   5.8       7.8       9.7       8.6       6.3        6.3       ---     6.1
+  hybrid                3.9       6.5       6.9       5.8       4.1        3.5       6.1     ---
+
+  (Higher disagreement = more diverse predictions = greater ensemble benefit potential)
+
+================================================================================
+END OF NUMBERS REPORT
+================================================================================

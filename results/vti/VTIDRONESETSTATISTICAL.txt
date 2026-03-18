@@ -1,0 +1,265 @@
+VTI RFDroneSET Statistical Report (Multi-Seed)
+================================================
+
+Protocol
+--------
+- Seeds used for robustness evaluation: [42, 123, 7]
+- Multi-seed analyses included: accuracy consistency, temperature scaling + ECE, McNemar (Holm-corrected), Cochran's Q, bootstrap BCa CI, permutation test, Friedman + Nemenyi, Cohen's kappa, Cramer's V.
+
+
+1) Quick Multi-Seed Accuracy Check (TEST Split)
+-----------------------------------------------
+
+Task: drone_type
+- vgg16_bn:           95.29% +/- 1.35%
+- mobilenetv3_large:  94.26% +/- 0.85%
+- efficientnet_b0:    94.24% +/- 1.23%
+- vit_small:          94.42% +/- 1.24%
+- swin_tiny:          94.34% +/- 1.50%
+- xception:           93.31% +/- 1.46%
+- vim:                92.57% +/- 0.35%
+- hybrid:             94.73% +/- 1.17%
+
+Task: flight_mode
+- vgg16_bn:           99.10% +/- 0.16%
+- mobilenetv3_large:  98.23% +/- 0.94%
+- efficientnet_b0:    98.33% +/- 0.56%
+- vit_small:          98.92% +/- 0.35%
+- swin_tiny:          99.13% +/- 0.16%
+- xception:           98.15% +/- 0.28%
+- vim:                98.12% +/- 0.16%
+- hybrid:             98.82% +/- 0.35%
+
+Task: drone_count
+- vgg16_bn:           96.86% +/- 0.65%
+- mobilenetv3_large:  96.55% +/- 0.58%
+- efficientnet_b0:    97.07% +/- 0.60%
+- vit_small:          96.97% +/- 0.66%
+- swin_tiny:          96.45% +/- 0.85%
+- xception:           95.94% +/- 0.51%
+- vim:                95.16% +/- 0.04%
+- hybrid:             97.20% +/- 0.29%
+
+
+2) Temperature Scaling and Calibration (ECE)
+--------------------------------------------
+All values below are from the reported cross-seed calibration summary (mean +/- std).
+
+Task: drone_type
+- vgg16_bn:          T=0.760+/-0.069, ECE 3.752+/-0.268 -> 1.903+/-0.630, RelDrop=49.92%+/-13.60%
+- mobilenetv3_large: T=0.752+/-0.080, ECE 4.181+/-0.376 -> 1.894+/-0.407, RelDrop=54.94%+/-7.27%
+- efficientnet_b0:   T=0.755+/-0.052, ECE 4.504+/-0.494 -> 2.234+/-0.485, RelDrop=50.75%+/-6.50%
+- vit_small:         T=0.669+/-0.070, ECE 6.900+/-0.519 -> 2.456+/-0.403, RelDrop=64.01%+/-8.09%
+- swin_tiny:         T=0.688+/-0.082, ECE 7.031+/-0.437 -> 2.782+/-0.806, RelDrop=60.53%+/-10.90%
+- xception:          T=0.641+/-0.081, ECE 7.853+/-0.625 -> 3.479+/-1.558, RelDrop=56.57%+/-16.33%
+- vim:               T=0.843+/-0.115, ECE 2.687+/-0.253 -> 2.328+/-0.599, RelDrop=14.11%+/-15.23%
+- hybrid:            T=0.544+/-0.046, ECE 12.731+/-0.742 -> 1.798+/-0.576, RelDrop=85.70%+/-5.23%
+
+Task: flight_mode
+- vgg16_bn:          T=0.666+/-0.008, ECE 3.780+/-0.063 -> 0.602+/-0.066, RelDrop=84.06%+/-1.83%
+- mobilenetv3_large: T=0.643+/-0.032, ECE 4.565+/-0.142 -> 0.972+/-0.385, RelDrop=78.85%+/-7.72%
+- efficientnet_b0:   T=0.648+/-0.015, ECE 4.355+/-0.040 -> 0.963+/-0.172, RelDrop=77.88%+/-4.02%
+- vit_small:         T=0.556+/-0.016, ECE 7.763+/-0.097 -> 0.610+/-0.074, RelDrop=92.15%+/-0.86%
+- swin_tiny:         T=0.575+/-0.010, ECE 7.529+/-0.143 -> 0.614+/-0.158, RelDrop=91.85%+/-2.05%
+- xception:          T=0.610+/-0.017, ECE 7.187+/-0.138 -> 0.928+/-0.365, RelDrop=87.14%+/-4.86%
+- vim:               T=0.711+/-0.065, ECE 3.144+/-0.422 -> 0.904+/-0.199, RelDrop=71.43%+/-2.51%
+- hybrid:            T=0.500+/-0.000, ECE 15.398+/-0.128 -> 1.553+/-0.178, RelDrop=89.91%+/-1.22%
+
+Task: drone_count
+- vgg16_bn:          T=0.727+/-0.041, ECE 3.148+/-0.440 -> 1.211+/-0.143, RelDrop=61.23%+/-4.89%
+- mobilenetv3_large: T=0.733+/-0.070, ECE 3.500+/-0.315 -> 1.497+/-0.542, RelDrop=57.23%+/-14.39%
+- efficientnet_b0:   T=0.702+/-0.052, ECE 3.608+/-0.357 -> 1.144+/-0.249, RelDrop=67.71%+/-9.30%
+- vit_small:         T=0.623+/-0.042, ECE 5.978+/-0.295 -> 1.207+/-0.358, RelDrop=79.69%+/-6.62%
+- swin_tiny:         T=0.626+/-0.043, ECE 6.069+/-0.163 -> 1.717+/-0.796, RelDrop=71.62%+/-13.36%
+- xception:          T=0.596+/-0.064, ECE 5.916+/-0.322 -> 1.680+/-0.360, RelDrop=71.52%+/-6.53%
+- vim:               T=0.812+/-0.113, ECE 2.279+/-0.094 -> 1.569+/-0.149, RelDrop=30.89%+/-9.11%
+- hybrid:            T=0.500+/-0.000, ECE 12.370+/-0.349 -> 1.622+/-0.169, RelDrop=86.86%+/-1.66%
+
+
+3) McNemar Test (Holm Corrected, Multi-Seed)
+--------------------------------------------
+
+Task: drone_type
+- Seed-wise significant pairs after correction: 0/28 (seed 42), 2/28 (seed 123), 6/28 (seed 7)
+- Cross-seed consistency: no pair is CONSISTENT across all 3 seeds.
+
+Task: flight_mode
+- Seed-wise significant pairs after correction: 4/28 (seed 42), 0/28 (seed 123), 0/28 (seed 7)
+- Cross-seed consistency: all significance is MIXED or NOT_SIG; no CONSISTENT pair.
+
+Task: drone_count
+- Seed-wise significant pairs after correction: 1/28 (seed 42), 1/28 (seed 123), 6/28 (seed 7)
+- Cross-seed consistency:
+	- CONSISTENT: vim vs hybrid (3/3 seeds)
+	- Remaining significant cases are MIXED or NOT_SIG.
+
+
+4) Cochran's Q Test (Multi-Seed)
+--------------------------------
+
+Task: drone_type
+- Seed 42: Q=21.038, p=3.714e-03
+- Seed 123: Q=30.244, p=8.564e-05
+- Seed 7: Q=59.475, p=1.921e-10
+- Rejections: 3/3
+- Fisher combined: X2=74.668, df=6, p=4.496e-14
+
+Task: flight_mode
+- Seed 42: Q=36.475, p=5.895e-06
+- Seed 123: Q=21.000, p=3.770e-03
+- Seed 7: Q=18.584, p=9.594e-03
+- Rejections: 3/3
+- Fisher combined: X2=44.537, df=6, p=5.783e-08
+
+Task: drone_count
+- Seed 42: Q=19.792, p=6.037e-03
+- Seed 123: Q=21.523, p=3.068e-03
+- Seed 7: Q=42.352, p=4.448e-07
+- Rejections: 3/3
+- Fisher combined: X2=51.044, df=6, p=2.902e-09
+
+
+5) Bootstrap BCa CI (Multi-Seed Aggregated Summary)
+---------------------------------------------------
+
+Task: drone_type
+- vgg16_bn:          Acc=95.29+/-1.35%, CI_lo=93.94+/-1.49, CI_hi=96.27+/-1.24
+- mobilenetv3_large: Acc=94.26+/-0.85%, CI_lo=92.80+/-0.92, CI_hi=95.37+/-0.76
+- efficientnet_b0:   Acc=94.24+/-1.23%, CI_lo=92.80+/-1.35, CI_hi=95.37+/-1.11
+- vit_small:         Acc=94.42+/-1.24%, CI_lo=93.00+/-1.31, CI_hi=95.50+/-1.08
+- swin_tiny:         Acc=94.34+/-1.50%, CI_lo=92.93+/-1.66, CI_hi=95.45+/-1.34
+- xception:          Acc=93.31+/-1.46%, CI_lo=91.77+/-1.58, CI_hi=94.52+/-1.34
+- vim:               Acc=92.57+/-0.35%, CI_lo=90.95+/-0.35, CI_hi=93.83+/-0.31
+- hybrid:            Acc=94.73+/-1.17%, CI_lo=93.29+/-1.30, CI_hi=95.78+/-1.05
+
+Task: flight_mode
+- vgg16_bn:          Acc=99.10+/-0.16%, CI_lo=98.38+/-0.20, CI_hi=99.46+/-0.13
+- mobilenetv3_large: Acc=98.23+/-0.94%, CI_lo=97.30+/-1.14, CI_hi=98.77+/-0.81
+- efficientnet_b0:   Acc=98.33+/-0.56%, CI_lo=97.43+/-0.65, CI_hi=98.84+/-0.47
+- vit_small:         Acc=98.92+/-0.35%, CI_lo=98.15+/-0.43, CI_hi=99.33+/-0.27
+- swin_tiny:         Acc=99.13+/-0.16%, CI_lo=98.38+/-0.20, CI_hi=99.49+/-0.12
+- xception:          Acc=98.15+/-0.28%, CI_lo=97.22+/-0.29, CI_hi=98.74+/-0.24
+- vim:               Acc=98.12+/-0.16%, CI_lo=97.15+/-0.20, CI_hi=98.71+/-0.12
+- hybrid:            Acc=98.82+/-0.35%, CI_lo=97.99+/-0.43, CI_hi=99.25+/-0.24
+
+Task: drone_count
+- vgg16_bn:          Acc=96.86+/-0.65%, CI_lo=95.76+/-0.74, CI_hi=97.66+/-0.56
+- mobilenetv3_large: Acc=96.55+/-0.58%, CI_lo=95.34+/-0.70, CI_hi=97.38+/-0.54
+- efficientnet_b0:   Acc=97.07+/-0.60%, CI_lo=95.99+/-0.67, CI_hi=97.81+/-0.50
+- vit_small:         Acc=96.97+/-0.66%, CI_lo=95.81+/-0.73, CI_hi=97.74+/-0.58
+- swin_tiny:         Acc=96.45+/-0.85%, CI_lo=95.24+/-0.96, CI_hi=97.27+/-0.73
+- xception:          Acc=95.94+/-0.51%, CI_lo=94.65+/-0.56, CI_hi=96.81+/-0.42
+- vim:               Acc=95.16+/-0.04%, CI_lo=93.78+/-0.04, CI_hi=96.17+/-0.04
+- hybrid:            Acc=97.20+/-0.29%, CI_lo=96.06+/-0.34, CI_hi=97.94+/-0.25
+
+
+6) Permutation Test (Multi-Seed)
+--------------------------------
+- For every model and every task, p-value = 0.0001 in each seed.
+- Cross-seed consistency summary: all model-task combinations are CONSISTENT (3/3 rejects, mean p=0.0001).
+
+
+7) Friedman + Nemenyi (Multi-Seed)
+----------------------------------
+
+Task: drone_type
+- Friedman p-values: seed 42 = 8.447e-02, seed 123 = 5.880e-02, seed 7 = 3.469e-04
+- Rejection consistency: 1/3 seeds reject.
+- Seed 7 Nemenyi significant pairs:
+	- vgg16_bn vs vim
+	- swin_tiny vs vim
+	- vim vs hybrid
+- Aggregated rank (mean +/- std):
+	- vgg16_bn 2.574+/-0.417
+	- hybrid 3.444+/-0.111
+	- vit_small 4.315+/-0.195
+	- efficientnet_b0 4.519+/-0.251
+	- swin_tiny 4.574+/-0.790
+	- mobilenetv3_large 4.574+/-0.525
+	- xception 5.593+/-0.116
+	- vim 6.407+/-0.804
+
+Task: flight_mode
+- Friedman p-values: seed 42 = 1.975e-03, seed 123 = 1.679e-02, seed 7 = 3.710e-02
+- Rejection consistency: 3/3 seeds reject.
+- Nemenyi: no pair reached significance in any seed.
+- Aggregated rank (mean +/- std):
+	- vgg16_bn 3.481+/-0.306
+	- swin_tiny 3.704+/-0.612
+	- vit_small 3.833+/-0.683
+	- hybrid 4.611+/-1.128
+	- efficientnet_b0 4.963+/-0.534
+	- mobilenetv3_large 5.019+/-0.925
+	- xception 5.056+/-0.818
+	- vim 5.333+/-0.434
+
+Task: drone_count
+- Friedman p-values: seed 42 = 4.026e-01, seed 123 = 2.175e-01, seed 7 = 2.125e-02
+- Rejection consistency: 1/3 seeds reject.
+- Nemenyi: no pair reached significance in any seed.
+- Aggregated rank (mean +/- std):
+	- hybrid 3.556+/-0.588
+	- efficientnet_b0 3.611+/-0.484
+	- vit_small 3.870+/-0.463
+	- vgg16_bn 4.000+/-0.309
+	- swin_tiny 4.667+/-0.441
+	- mobilenetv3_large 4.741+/-0.210
+	- xception 5.537+/-0.612
+	- vim 6.019+/-0.285
+
+
+8) Agreement and Effect Size (Multi-Seed)
+-----------------------------------------
+- Cohen's kappa: all pairwise model comparisons are reported as CONSISTENT for high agreement (kappa >= 0.80) across all three tasks.
+- Cramer's V: all reported pairwise practical effects (V >= 0.10) are CONSISTENT across all three tasks.
+
+
+9) Key Raw Log Excerpts (Exact Values)
+--------------------------------------
+The following lines are retained in near-raw form for traceability.
+
+Quick multi-seed accuracy check (TEST split):
+- drone_type: vgg16_bn 95.29% +/- 1.35%, hybrid 94.73% +/- 1.17%, vim 92.57% +/- 0.35%
+- flight_mode: swin_tiny 99.13% +/- 0.16%, vgg16_bn 99.10% +/- 0.16%, vim 98.12% +/- 0.16%
+- drone_count: hybrid 97.20% +/- 0.29%, efficientnet_b0 97.07% +/- 0.60%, vim 95.16% +/- 0.04%
+
+Temperature scaling + ECE (seed-wise examples):
+- Seed 42  hybrid  drone_type:  T=0.592  NLL 0.3164->0.2638  ECE 12.184->2.441 (79.96%)
+- Seed 123 vgg16_bn flight_mode: T=0.657 NLL 0.0595->0.0307 ECE 3.707->0.621 (83.24%)
+- Seed 7   vit_small drone_count: T=0.574 NLL 0.1275->0.0885 ECE 6.318->1.026 (83.77%)
+
+McNemar (Holm-corrected) selected seed-level outputs:
+- drone_type: significant pairs after correction = 0/28 (seed 42), 2/28 (seed 123), 6/28 (seed 7)
+- flight_mode: significant pairs after correction = 4/28 (seed 42), 0/28 (seed 123), 0/28 (seed 7)
+- drone_count: significant pairs after correction = 1/28 (seed 42), 1/28 (seed 123), 6/28 (seed 7)
+- drone_count cross-seed: vim vs hybrid = 3/3 (CONSISTENT)
+
+Cochran's Q (exact reported lines):
+- drone_type:   Seed 42 Q=21.038 p=3.714e-03; Seed 123 Q=30.244 p=8.564e-05; Seed 7 Q=59.475 p=1.921e-10; Fisher X2=74.668, p=4.496e-14
+- flight_mode:  Seed 42 Q=36.475 p=5.895e-06; Seed 123 Q=21.000 p=3.770e-03; Seed 7 Q=18.584 p=9.594e-03; Fisher X2=44.537, p=5.783e-08
+- drone_count:  Seed 42 Q=19.792 p=6.037e-03; Seed 123 Q=21.523 p=3.068e-03; Seed 7 Q=42.352 p=4.448e-07; Fisher X2=51.044, p=2.902e-09
+
+Bootstrap BCa (aggregated examples):
+- drone_type: vgg16_bn Acc=95.29+/-1.35%, CI_lo=93.94+/-1.49, CI_hi=96.27+/-1.24
+- flight_mode: swin_tiny Acc=99.13+/-0.16%, CI_lo=98.38+/-0.20, CI_hi=99.49+/-0.12
+- drone_count: hybrid Acc=97.20+/-0.29%, CI_lo=96.06+/-0.34, CI_hi=97.94+/-0.25
+
+Permutation (multi-seed):
+- all model-task combinations: p=0.0001 in each seed; reject=3/3; decision=CONSISTENT
+
+Friedman + Nemenyi (exact p-values and consistency):
+- drone_type: p = 8.447e-02 (seed 42), 5.880e-02 (seed 123), 3.469e-04 (seed 7); reject consistency = 1/3
+- flight_mode: p = 1.975e-03 (seed 42), 1.679e-02 (seed 123), 3.710e-02 (seed 7); reject consistency = 3/3
+- drone_count: p = 4.026e-01 (seed 42), 2.175e-01 (seed 123), 2.125e-02 (seed 7); reject consistency = 1/3
+- drone_type seed 7 Nemenyi significant: vgg16_bn vs vim; swin_tiny vs vim; vim vs hybrid
+
+Model                   Params (M)   GFLOPs   Latency (ms)   Std (ms)  img_size
+--------------------------------------------------------------------------------
+vgg16_bn                   139.00    15.53         13.54       0.58       224
+mobilenetv3_large            4.22     0.22          6.55       0.29       224
+efficientnet_b0              4.02     0.38          8.44       1.10       224
+vit_small                   21.67     4.24          5.41       0.25       224
+swin_tiny                   27.53     4.37         11.85       0.78       224
+xception                    20.83     4.60          5.72       0.28       224
+vim                         10.24     0.26         26.43       0.69       224
+hybrid                       8.51     0.42         25.61       1.20       224

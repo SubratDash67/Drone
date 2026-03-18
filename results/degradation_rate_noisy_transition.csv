@@ -1,0 +1,9 @@
+model,acc_at_-20,acc_at_-12,delta_acc_pp,delta_acc_per_db,status
+MobileNetV3-Large,58.600,97.800,39.200,4.9000,ok
+EfficientNet-B0,59.600,97.800,38.200,4.7750,ok
+Xception,62.600,98.900,36.300,4.5375,ok
+ViT-Small,62.600,93.300,30.700,3.8375,ok
+Swin-Tiny,69.600,99.100,29.500,3.6875,ok
+VGG16-BN,69.600,97.200,27.600,3.4500,ok
+Hybrid CNN-ViM,67.000,93.500,26.500,3.3125,ok
+Vision Mamba,59.100,75.900,16.800,2.1000,ok

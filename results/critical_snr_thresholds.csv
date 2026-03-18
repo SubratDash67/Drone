@@ -1,0 +1,33 @@
+dataset,model,snr_at_90,snr_at_95,n_points
+DroneRF,EfficientNet-B0,4.348,8.152,6
+DroneRF,Hybrid CNN-ViM,1.115,4.205,6
+DroneRF,MobileNetV3-Large,5.592,8.882,6
+DroneRF,Swin-Tiny,1.842,4.474,6
+DroneRF,VGG16-BN,2.059,5.000,6
+DroneRF,ViT-Small,1.667,4.048,6
+DroneRF,Vision Mamba,2.179,4.822,6
+DroneRF,Xception,4.040,10.488,6
+Genesys,EfficientNet-B0,NA,NA,6
+Genesys,Hybrid CNN-ViM,NA,NA,6
+Genesys,MobileNetV3-Large,NA,NA,6
+Genesys,Swin-Tiny,NA,NA,6
+Genesys,VGG16-BN,NA,NA,6
+Genesys,ViT-Small,NA,NA,6
+Genesys,Vision Mamba,NA,NA,6
+Genesys,Xception,NA,NA,6
+Noisy DroneRF,EfficientNet-B0,-13.642,-12.589,12
+Noisy DroneRF,Hybrid CNN-ViM,-13.296,-11.348,12
+Noisy DroneRF,MobileNetV3-Large,-13.345,-12.483,12
+Noisy DroneRF,Swin-Tiny,-16.015,-14.339,12
+Noisy DroneRF,VGG16-BN,-16.272,-14.909,12
+Noisy DroneRF,ViT-Small,-13.692,-11.414,12
+Noisy DroneRF,Vision Mamba,-7.333,-0.857,12
+Noisy DroneRF,Xception,-16.020,-12.821,12
+VTI Droneset,EfficientNet-B0,-6.759,-1.432,9
+VTI Droneset,Hybrid CNN-ViM,-15.000,-15.000,9
+VTI Droneset,MobileNetV3-Large,-7.025,0.324,9
+VTI Droneset,Swin-Tiny,-11.523,-4.722,9
+VTI Droneset,VGG16-BN,-15.000,-12.087,9
+VTI Droneset,ViT-Small,-11.127,-4.370,9
+VTI Droneset,Vision Mamba,-6.500,2.985,9
+VTI Droneset,Xception,-5.998,-0.648,9

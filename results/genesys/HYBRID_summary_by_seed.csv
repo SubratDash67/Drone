@@ -1,0 +1,4 @@
+seed,n,acc,f1_macro,checkpoint_path,acc_std_pop,f1_std_pop
+7,1980,66.465,63.628,/kaggle/input/datasets/devil1696/genesys-split/hybrid_best.pth,13.244331173080136,14.191640739847134
+42,1830,55.902,54.697,/kaggle/input/datasets/devil1696/genesys-split/hybrid_best.pth,13.244331173080136,14.191640739847134
+123,1812,87.748,88.257,/kaggle/input/datasets/devil1696/genesys-split/hybrid_best.pth,13.244331173080136,14.191640739847134
